@@ -1,0 +1,104 @@
+[
+  {
+    "name": "Google",
+    "slug": "google",
+    "logo_url": "/logos/google.svg",
+    "color": "#4285F4",
+    "description": "Google is known for its rigorous engineering culture that values algorithmic thinking, system design, and Googleyness. Engineers work on products that serve billions of users worldwide.",
+    "interview_process": "Google's coding interview typically consists of 5 rounds: 1 phone screen (45 min coding) followed by 4-5 on-site interviews. On-site rounds include 2-3 coding interviews focusing on data structures and algorithms, 1 system design interview (for senior+), and 1 behavioral/Googleyness interview. Interviewers evaluate problem-solving ability, coding fluency, and communication. A hiring committee reviews all feedback independently before making a decision.",
+    "focus_topics": ["dynamic-programming", "graphs", "trees", "arrays-hashing", "binary-search", "backtracking"],
+    "difficulty_level": "Hard",
+    "tips": [
+      "Google heavily tests graph algorithms and dynamic programming. Practice BFS/DFS variations and DP state transitions thoroughly.",
+      "Always communicate your thought process out loud. Google interviewers value how you think through problems, not just the final answer.",
+      "Start with a brute force approach, analyze its complexity, then optimize. Google interviewers want to see your optimization process.",
+      "Practice writing clean, bug-free code on a whiteboard or Google Docs (no autocomplete). Google expects production-quality code.",
+      "Prepare for follow-up questions. Google interviewers often extend the original problem with additional constraints or edge cases."
+    ]
+  },
+  {
+    "name": "Amazon",
+    "slug": "amazon",
+    "logo_url": "/logos/amazon.svg",
+    "color": "#FF9900",
+    "description": "Amazon's engineering culture is driven by its 16 Leadership Principles. Technical interviews heavily weigh behavioral questions alongside coding, with a strong emphasis on customer obsession and ownership.",
+    "interview_process": "Amazon's interview process starts with an Online Assessment (OA) with 2 coding problems (70 min), followed by a phone screen (1 coding + LP behavioral questions). The on-site loop consists of 4-5 rounds: each round combines a coding/system design problem with 1-2 Leadership Principle behavioral questions. One interviewer is designated the 'Bar Raiser' who ensures hiring standards. Amazon uses a structured debrief with written feedback.",
+    "focus_topics": ["arrays-hashing", "trees", "graphs", "dynamic-programming", "greedy", "heap"],
+    "difficulty_level": "Medium-Hard",
+    "tips": [
+      "Prepare STAR-format stories for each of Amazon's 16 Leadership Principles. Every interview round includes behavioral questions.",
+      "Amazon frequently asks BFS/DFS, heap, and greedy problems. Practice problems involving optimization and resource allocation.",
+      "Write working code first, then optimize. Amazon values practical, working solutions over theoretical perfection.",
+      "The Bar Raiser round is critical. Be prepared for deeper behavioral probing and a harder-than-average technical question.",
+      "Think about scale and edge cases. Amazon operates at massive scale, so discuss how your solution handles large inputs."
+    ]
+  },
+  {
+    "name": "Meta",
+    "slug": "meta",
+    "logo_url": "/logos/meta.svg",
+    "color": "#0668E1",
+    "description": "Meta (formerly Facebook) values move fast and bold engineering. Their interview process focuses on clean coding speed, with an emphasis on practical problem-solving and system design for senior roles.",
+    "interview_process": "Meta's interview starts with 1-2 phone screens (coding on CoderPad, 45 min each with 2 medium problems). The on-site loop has 4-5 rounds: 2 coding rounds (each with 2 problems in 45 min, emphasizing speed), 1 system design round (senior+), 1 behavioral round focusing on Meta's core values. Meta's coding interviews are known for requiring 2 problems per session, so time management is crucial. They use a structured rubric for evaluation.",
+    "focus_topics": ["arrays-hashing", "graphs", "trees", "dynamic-programming", "binary-search", "sliding-window"],
+    "difficulty_level": "Hard",
+    "tips": [
+      "Speed is critical at Meta. Practice solving 2 medium problems in 45 minutes. Start coding quickly after clarifying the problem.",
+      "Meta loves graph problems (social networks), string manipulation, and array problems. Practice these categories extensively.",
+      "Use optimal data structures from the start. Meta expects you to identify the right approach quickly without extensive brute-force discussion.",
+      "For system design, study Meta's infrastructure: News Feed, Messenger, Instagram. Understand sharding, caching, and real-time systems.",
+      "Practice coding on a shared editor (CoderPad). Meta's phone screens use this format, and being comfortable with it helps."
+    ]
+  },
+  {
+    "name": "Microsoft",
+    "slug": "microsoft",
+    "logo_url": "/logos/microsoft.svg",
+    "color": "#00A4EF",
+    "description": "Microsoft fosters a growth mindset culture and looks for engineers who are collaborative, curious, and technically strong. Their interviews balance coding skills with design thinking and cultural fit.",
+    "interview_process": "Microsoft's process begins with a phone screen (1 coding problem, 45 min). The on-site loop consists of 4-5 rounds: 2-3 coding interviews on whiteboards, 1 system design round (for senior+), and 1 'As Appropriate' (AA) interview with a senior manager focusing on culture and impact. Each coding round typically has 1 problem with follow-ups. The AA interviewer makes the final hire/no-hire decision. Microsoft is known for being more conversational in interviews.",
+    "focus_topics": ["arrays-hashing", "trees", "linked-list", "dynamic-programming", "stack", "binary-search"],
+    "difficulty_level": "Medium",
+    "tips": [
+      "Microsoft interviews are conversational. Engage with your interviewer, ask clarifying questions, and discuss trade-offs openly.",
+      "Practice tree and linked list problems thoroughly. Microsoft frequently tests data structure fundamentals and pointer manipulation.",
+      "The 'As Appropriate' round is crucial. Prepare to discuss your past projects, impact, and growth mindset with concrete examples.",
+      "Microsoft values clean, readable code. Use meaningful variable names and explain your code structure as you write.",
+      "Be ready for design questions at all levels. Even non-senior candidates may get lighter design questions about API or class design."
+    ]
+  },
+  {
+    "name": "Apple",
+    "slug": "apple",
+    "logo_url": "/logos/apple.svg",
+    "color": "#A2AAAD",
+    "description": "Apple values deep technical expertise, attention to detail, and passion for building exceptional products. Their interviews are team-specific and often focus on domain knowledge alongside general algorithms.",
+    "interview_process": "Apple's process is team-specific. It typically starts with 1-2 phone screens (coding + domain knowledge). The on-site loop has 5-8 rounds over a full day: 2-3 coding interviews, 1-2 domain-specific rounds (e.g., iOS, ML, systems), 1 system design round, and 1-2 behavioral rounds with hiring manager and team members. Apple is known for longer interview days and more rounds than other FAANG companies. Questions often relate to the specific team's domain.",
+    "focus_topics": ["arrays-hashing", "trees", "linked-list", "stack", "bit-manipulation", "dynamic-programming"],
+    "difficulty_level": "Medium-Hard",
+    "tips": [
+      "Research the specific team you are interviewing for. Apple interviews are heavily tailored to the team's domain and tech stack.",
+      "Apple values attention to detail. Handle all edge cases, discuss memory management, and consider performance implications.",
+      "Practice classic data structure problems: trees, linked lists, stacks, and arrays. Apple focuses on fundamentals more than exotic algorithms.",
+      "Show passion for Apple products and explain why you want to work at Apple specifically. Cultural fit matters a lot here.",
+      "Be prepared for a long interview day (5-8 rounds). Manage your energy and stay consistent throughout all rounds."
+    ]
+  },
+  {
+    "name": "Netflix",
+    "slug": "netflix",
+    "logo_url": "/logos/netflix.svg",
+    "color": "#E50914",
+    "description": "Netflix has a unique freedom and responsibility culture that hires senior-level talent. Their interviews emphasize real-world engineering judgment, system design, and cultural alignment with their famous culture memo.",
+    "interview_process": "Netflix primarily hires senior+ engineers. The process starts with a recruiter screen, followed by a technical phone screen focusing on system design and coding. The on-site loop has 5-6 rounds: 1-2 coding rounds (practical, real-world problems), 2 system design rounds (heavy emphasis), 1-2 cultural/values interviews based on the Netflix Culture Memo. Netflix values production experience and pragmatic problem-solving over pure algorithm skills. Expect discussions about past technical decisions and trade-offs.",
+    "focus_topics": ["arrays-hashing", "dynamic-programming", "graphs", "greedy", "sliding-window", "heap"],
+    "difficulty_level": "Medium-Hard",
+    "tips": [
+      "Read the Netflix Culture Memo thoroughly. Cultural fit is as important as technical skills. Be ready to discuss freedom and responsibility.",
+      "Netflix emphasizes system design heavily. Study distributed systems, microservices, streaming architecture, and caching strategies.",
+      "Expect practical, real-world coding problems rather than pure algorithmic puzzles. Think about production-quality code and error handling.",
+      "Netflix hires mostly senior engineers. Be prepared to discuss past technical decisions, trade-offs, and lessons learned in depth.",
+      "Demonstrate strong opinions, loosely held. Netflix values engineers who can make decisions independently and articulate their reasoning."
+    ]
+  }
+]

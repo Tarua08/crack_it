@@ -1,0 +1,66 @@
+# ============================================
+# CrackIt AI - .gitignore
+# ============================================
+
+# ── Node / Frontend ─────────────────────────
+node_modules/
+dist/
+build/
+.env
+.env.local
+.env.*.local
+.env.production
+.env.development
+
+# ── Python / Backend ────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+*.egg-info/
+*.egg
+db.sqlite3
+
+# ── IDE ─────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.cursor/
+
+# ── OS ──────────────────────────────────────
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ── Docker ──────────────────────────────────
+postgres_data/
+redis_data/
+
+# ── Secrets / Credentials ──────────────────
+*.pem
+*.key
+*.p12
+*.json.enc
+credentials.json
+service-account*.json
+firebase-adminsdk*.json
+
+# ── Claude Code ────────────────────────────
+.claude/
+
+# ── Misc ────────────────────────────────────
+*.log
+coverage/
+.coverage
+*.lcov
+.cache/
+tmp/

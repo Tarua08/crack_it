@@ -1,0 +1,18 @@
+[
+  {"name": "Arrays & Hashing", "slug": "arrays-hashing", "icon": "\ud83d\udcca", "color": "#3B82F6", "description": "Array manipulation, hash maps, sets", "order_index": 1},
+  {"name": "Two Pointers", "slug": "two-pointers", "icon": "\ud83d\udc46", "color": "#8B5CF6", "description": "Two pointer technique for sorted arrays and strings", "order_index": 2},
+  {"name": "Stack", "slug": "stack", "icon": "\ud83d\udcda", "color": "#EC4899", "description": "Stack-based problems, monotonic stacks", "order_index": 3},
+  {"name": "Binary Search", "slug": "binary-search", "icon": "\ud83d\udd0d", "color": "#F59E0B", "description": "Binary search on arrays and search spaces", "order_index": 4},
+  {"name": "Sliding Window", "slug": "sliding-window", "icon": "\ud83e\ude9f", "color": "#10B981", "description": "Fixed and variable size sliding windows", "order_index": 5},
+  {"name": "Linked List", "slug": "linked-list", "icon": "\ud83d\udd17", "color": "#6366F1", "description": "Singly and doubly linked list operations", "order_index": 6},
+  {"name": "Trees", "slug": "trees", "icon": "\ud83c\udf33", "color": "#22C55E", "description": "Binary trees, BST, tree traversals", "order_index": 7},
+  {"name": "Graphs", "slug": "graphs", "icon": "\ud83d\udd78\ufe0f", "color": "#EF4444", "description": "BFS, DFS, topological sort, shortest path", "order_index": 8},
+  {"name": "Dynamic Programming", "slug": "dynamic-programming", "icon": "\ud83e\udde9", "color": "#F97316", "description": "Memoization, tabulation, state transitions", "order_index": 9},
+  {"name": "Greedy", "slug": "greedy", "icon": "\ud83c\udfaf", "color": "#14B8A6", "description": "Greedy algorithms and optimization", "order_index": 10},
+  {"name": "Backtracking", "slug": "backtracking", "icon": "\u21a9\ufe0f", "color": "#A855F7", "description": "Recursive exploration with pruning", "order_index": 11},
+  {"name": "Heap / Priority Queue", "slug": "heap", "icon": "\u26f0\ufe0f", "color": "#D946EF", "description": "Min/max heaps, k-element problems", "order_index": 12},
+  {"name": "Intervals", "slug": "intervals", "icon": "\ud83d\udccf", "color": "#0EA5E9", "description": "Interval merging, scheduling, overlaps", "order_index": 13},
+  {"name": "Bit Manipulation", "slug": "bit-manipulation", "icon": "\ud83d\udd22", "color": "#64748B", "description": "Bitwise operations, XOR tricks", "order_index": 14},
+  {"name": "Math & Geometry", "slug": "math-geometry", "icon": "\ud83d\udcd0", "color": "#84CC16", "description": "Mathematical algorithms and geometry", "order_index": 15},
+  {"name": "Tries", "slug": "tries", "icon": "\ud83d\udd24", "color": "#F43F5E", "description": "Prefix trees for string problems", "order_index": 16}
+]
