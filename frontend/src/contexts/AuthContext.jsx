@@ -6,6 +6,8 @@ import {
   onAuthStateChanged,
   GoogleAuthProvider,
   signInWithPopup,
+  signInWithRedirect,
+  getRedirectResult,
   updateProfile,
 } from 'firebase/auth';
 import { auth } from '@/config/firebase';
@@ -32,6 +34,13 @@ export function AuthProvider({ children }) {
       setLoading(false);
       return;
     }
+
+    // Handle redirect result (from signInWithRedirect)
+    getRedirectResult(auth).catch((err) => {
+      if (err.code && err.code !== 'auth/redirect-cancelled-by-user') {
+        console.warn('Redirect sign-in error:', err.code);
+      }
+    });
 
     const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
       if (firebaseUser) {
@@ -88,6 +97,14 @@ export function AuthProvider({ children }) {
       const result = await signInWithEmailAndPassword(auth, email, password);
       const token = await result.user.getIdToken();
       localStorage.setItem('authToken', token);
+      // Set user immediately so navigation works without waiting for onAuthStateChanged
+      setUser({
+        uid: result.user.uid,
+        email: result.user.email,
+        displayName: result.user.displayName,
+        photoURL: result.user.photoURL,
+        emailVerified: result.user.emailVerified,
+      });
       return result.user;
     } catch (err) {
       const message = getAuthErrorMessage(err.code);
@@ -114,6 +131,14 @@ export function AuthProvider({ children }) {
 
       const token = await result.user.getIdToken();
       localStorage.setItem('authToken', token);
+      // Set user immediately so navigation works without waiting for onAuthStateChanged
+      setUser({
+        uid: result.user.uid,
+        email: result.user.email,
+        displayName: result.user.displayName || displayName,
+        photoURL: result.user.photoURL,
+        emailVerified: result.user.emailVerified,
+      });
       return result.user;
     } catch (err) {
       const message = getAuthErrorMessage(err.code);
@@ -135,10 +160,30 @@ export function AuthProvider({ children }) {
       const provider = new GoogleAuthProvider();
       provider.addScope('email');
       provider.addScope('profile');
-      const result = await signInWithPopup(auth, provider);
-      const token = await result.user.getIdToken();
-      localStorage.setItem('authToken', token);
-      return result.user;
+      // Try popup first, fall back to redirect if popup is blocked
+      try {
+        const result = await signInWithPopup(auth, provider);
+        const token = await result.user.getIdToken();
+        localStorage.setItem('authToken', token);
+        // Set user immediately so navigation works without waiting for onAuthStateChanged
+        setUser({
+          uid: result.user.uid,
+          email: result.user.email,
+          displayName: result.user.displayName,
+          photoURL: result.user.photoURL,
+          emailVerified: result.user.emailVerified,
+        });
+        return result.user;
+      } catch (popupErr) {
+        if (popupErr.code === 'auth/popup-blocked' ||
+            popupErr.code === 'auth/popup-closed-by-user' ||
+            popupErr.code === 'auth/cancelled-popup-request') {
+          // Popup failed — use redirect flow instead
+          await signInWithRedirect(auth, provider);
+          return null; // Page will redirect, result handled by onAuthStateChanged
+        }
+        throw popupErr;
+      }
     } catch (err) {
       const message = getAuthErrorMessage(err.code);
       setError(message);

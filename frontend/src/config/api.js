@@ -39,15 +39,14 @@ api.interceptors.response.use(
     if (response) {
       switch (response.status) {
         case 401:
-          // Skip redirect for auth sync calls (login/signup) — those are non-blocking
+          // Skip for auth sync calls (login/signup) — those are non-blocking
           if (config?.url?.includes('/auth/login') || config?.url?.includes('/auth/signup')) {
             break;
           }
-          // Token expired or invalid - clear stored token and redirect to login
+          // Token expired or invalid — just clear the stored token.
+          // The AuthContext onAuthStateChanged listener will handle
+          // the redirect when it detects the user is signed out.
           localStorage.removeItem('authToken');
-          if (window.location.pathname !== '/login' && window.location.pathname !== '/signup') {
-            window.location.href = '/login';
-          }
           break;
 
         case 403:

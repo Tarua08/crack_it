@@ -440,7 +440,10 @@ export default function Dashboard() {
 
     // Recent submissions endpoint -- gracefully handle if it doesn't exist yet
     api.get('/submissions/recent?limit=5')
-      .then((res) => setRecentSubmissions(res.data?.data ?? res.data))
+      .then((res) => {
+        const body = res.data?.data ?? res.data;
+        setRecentSubmissions(Array.isArray(body) ? body : body?.submissions ?? []);
+      })
       .catch(() => setRecentSubmissions([]))
       .finally(() => setLoadingSubs(false));
   }, []);

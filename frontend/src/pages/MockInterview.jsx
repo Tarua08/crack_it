@@ -312,7 +312,7 @@ export default function MockInterview() {
 
       const data = response.data?.data;
       if (data) {
-        setFeedback(data.feedback);
+        setFeedback(data);
         setPhase('feedback');
       }
     } catch (err) {
@@ -864,9 +864,16 @@ function FeedbackPhase({ feedback, onTryAgain, onDashboard }) {
 
   const overallScore = feedback.overall_score || 0;
   const categoryScores = feedback.category_scores || {};
-  const detailedFeedback = feedback.detailed_feedback || '';
-  const performanceLabel = feedback.performance_label || '';
+  const detailedFeedback = feedback.detailed_feedback || feedback.feedback || '';
   const durationSeconds = feedback.duration_seconds;
+
+  // Derive performance label from score if not provided
+  const performanceLabel = feedback.performance_label || (
+    overallScore >= 8 ? 'Excellent' :
+    overallScore >= 6 ? 'Good' :
+    overallScore >= 4 ? 'Needs Improvement' :
+    'Keep Practicing'
+  );
 
   // Color based on score
   const getScoreColor = (score) => {

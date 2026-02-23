@@ -122,8 +122,10 @@ export default function Signup() {
 
     try {
       const firebaseUser = await loginWithGoogle();
-      await syncSignupWithBackend(firebaseUser?.displayName);
-      navigate('/dashboard', { replace: true });
+      if (firebaseUser) {
+        await syncSignupWithBackend(firebaseUser?.displayName);
+        navigate('/dashboard', { replace: true });
+      }
     } catch (err) {
       setLocalError(err.message);
     } finally {

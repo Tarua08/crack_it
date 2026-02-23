@@ -204,12 +204,14 @@ export default function Profile() {
 
           {/* Plan badge */}
           <div className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium ${
-            profile?.plan === 'pro'
+            profile?.plan === 'premium'
+              ? 'bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-400'
+              : profile?.plan === 'pro'
               ? 'bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400'
               : 'bg-surface-100 dark:bg-surface-800 text-surface-600 dark:text-surface-400'
           }`}>
             <Crown className="w-4 h-4" />
-            {profile?.plan === 'pro' ? 'Pro' : 'Free'}
+            {profile?.plan === 'premium' ? 'Premium' : profile?.plan === 'pro' ? 'Pro' : 'Free'}
           </div>
         </div>
 
@@ -387,19 +389,23 @@ export default function Profile() {
                 Current Plan
               </p>
               <p className="text-sm text-surface-500 dark:text-surface-400 mt-0.5">
-                {profile?.plan === 'pro'
+                {profile?.plan === 'premium' || profile?.plan === 'pro'
                   ? 'You have full access to all features.'
                   : 'Upgrade to unlock unlimited problems and AI features.'}
               </p>
             </div>
-            {profile?.plan !== 'pro' && (
+            {profile?.plan !== 'pro' && profile?.plan !== 'premium' && (
               <button className="btn-primary px-4 py-2 text-sm flex items-center gap-1.5 flex-shrink-0">
                 <Crown className="w-4 h-4" />
                 Upgrade to Pro
               </button>
             )}
-            {profile?.plan === 'pro' && (
-              <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400">
+            {(profile?.plan === 'pro' || profile?.plan === 'premium') && (
+              <span className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium ${
+                profile?.plan === 'premium'
+                  ? 'bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-400'
+                  : 'bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400'
+              }`}>
                 <Crown className="w-4 h-4" />
                 Active
               </span>

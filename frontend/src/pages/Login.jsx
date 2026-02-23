@@ -63,9 +63,13 @@ export default function Login() {
     setSubmitting(true);
 
     try {
-      await loginWithGoogle();
-      await syncWithBackend();
-      navigate(from, { replace: true });
+      const user = await loginWithGoogle();
+      if (user) {
+        // Popup flow succeeded
+        await syncWithBackend();
+        navigate(from, { replace: true });
+      }
+      // If user is null, redirect flow was used — page will reload
     } catch (err) {
       setLocalError(err.message);
     } finally {
